@@ -1,0 +1,13 @@
+# Dependencies & Neutralino runtime binaries
+node_modules/
+bin/
+dist/
+
+# Neutralino runtime artifacts
+.storage/
+.tmp/
+neutralinojs.log
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نبرد هندسه</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Minimal-Text Retro Tekken Top HUD -->
+    <header class="hud" dir="ltr">
+      <!-- Player 1 Side -->
+      <div class="hud-side hud-side--p1 is-turn" id="hud-p1">
+        <div class="hud-emblem-slot" aria-label="بازیکن ۱">
+          <svg class="player-emblem" viewBox="0 0 40 40" aria-hidden="true">
+            <polyline points="11,9 23,20 11,31" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" />
+            <polyline points="20,9 32,20 20,31" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" />
+          </svg>
+        </div>
+        <div class="bar-frame bar-frame--p1">
+          <div class="bar-track bar-track--p1" id="bar-p1"></div>
+        </div>
+      </div>
+
+      <!-- Center Progress Pips + Sound Toggle -->
+      <div class="hud-center">
+        <div class="progress-pips" id="progress-pips" aria-label="پیشرفت بازی"></div>
+        <button id="mute-btn" class="icon-btn" type="button" aria-label="صدا">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="4,9 9,9 14,4 14,20 9,15 4,15" fill="currentColor" />
+            <path d="M17.5,8.5 C19.2,10.2 19.2,13.8 17.5,15.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M20,6 C22.8,9 22.8,15 20,18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <svg id="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="4,9 9,9 14,4 14,20 9,15 4,15" fill="currentColor" />
+            <line x1="17" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <line x1="22" y1="9" x2="17" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Player 2 Side -->
+      <div class="hud-side hud-side--p2" id="hud-p2">
+        <div class="bar-frame bar-frame--p2">
+          <div class="bar-track bar-track--p2" id="bar-p2"></div>
+        </div>
+        <div class="hud-emblem-slot" aria-label="بازیکن ۲">
+          <svg class="player-emblem" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="14 6" />
+            <circle cx="20" cy="20" r="4.5" fill="currentColor" />
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dynamic Split-Screen Arena -->
+    <main class="arena" id="arena" dir="ltr">
+      <!-- Player 1 Split -->
+      <section class="pane pane--p1 is-active" id="pane-0" data-player="0">
+        <div class="pane-waiting">
+          <svg class="waiting-emblem" viewBox="0 0 40 40" aria-hidden="true">
+            <polyline points="11,9 23,20 11,31" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square" />
+            <polyline points="20,9 32,20 20,31" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square" />
+          </svg>
+          <div class="wait-history" id="wait-history-0"></div>
+        </div>
+
+        <div class="pane-stage" dir="rtl">
+          <div class="stage-header">
+            <div class="stage-emblem">
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <polyline points="11,9 23,20 11,31" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" />
+                <polyline points="20,9 32,20 20,31" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" />
+              </svg>
+            </div>
+            <div class="stake-blocks" id="stakes-0" dir="ltr" aria-label="ارزش سوال"></div>
+          </div>
+
+          <h1 class="question-text" id="question-0"></h1>
+
+          <div class="judge-core" id="judge-0" aria-live="polite">
+            <svg class="judge-idle" viewBox="0 0 48 28" aria-hidden="true">
+              <polygon points="24,2 44,14 24,26 4,14" fill="none" stroke="currentColor" stroke-width="2" />
+              <circle class="judge-pupil" cx="24" cy="14" r="4.5" fill="currentColor" />
+            </svg>
+            <svg class="judge-good" viewBox="0 0 36 36" aria-hidden="true">
+              <polyline points="7,19 15,27 29,10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <svg class="judge-bad" viewBox="0 0 36 36" aria-hidden="true">
+              <line x1="9" y1="9" x2="27" y2="27" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+              <line x1="27" y1="9" x2="9" y2="27" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <div class="shapes-grid" id="shapes-0"></div>
+        </div>
+      </section>
+
+      <!-- Player 2 Split -->
+      <section class="pane pane--p2 is-waiting" id="pane-1" data-player="1">
+        <div class="pane-waiting">
+          <svg class="waiting-emblem" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-dasharray="14 6" />
+            <circle cx="20" cy="20" r="4.5" fill="currentColor" />
+          </svg>
+          <div class="wait-history" id="wait-history-1"></div>
+        </div>
+
+        <div class="pane-stage" dir="rtl">
+          <div class="stage-header">
+            <div class="stage-emblem">
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="14 6" />
+                <circle cx="20" cy="20" r="4.5" fill="currentColor" />
+              </svg>
+            </div>
+            <div class="stake-blocks" id="stakes-1" dir="ltr" aria-label="ارزش سوال"></div>
+          </div>
+
+          <h1 class="question-text" id="question-1"></h1>
+
+          <div class="judge-core" id="judge-1" aria-live="polite">
+            <svg class="judge-idle" viewBox="0 0 48 28" aria-hidden="true">
+              <polygon points="24,2 44,14 24,26 4,14" fill="none" stroke="currentColor" stroke-width="2" />
+              <circle class="judge-pupil" cx="24" cy="14" r="4.5" fill="currentColor" />
+            </svg>
+            <svg class="judge-good" viewBox="0 0 36 36" aria-hidden="true">
+              <polyline points="7,19 15,27 29,10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <svg class="judge-bad" viewBox="0 0 36 36" aria-hidden="true">
+              <line x1="9" y1="9" x2="27" y2="27" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+              <line x1="27" y1="9" x2="9" y2="27" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <div class="shapes-grid" id="shapes-1"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Top-Bar End-Game Summary Takeover -->
+    <aside class="summary-sheet" id="summary-sheet" dir="ltr" aria-hidden="true">
+      <div class="summary-inner" id="summary-inner"></div>
+    </aside>
+  </div>
+
+  <script src="js/neutralino.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

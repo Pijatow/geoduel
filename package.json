@@ -1,0 +1,16 @@
+{
+  "name": "geo-duel",
+  "version": "1.0.0",
+  "description": "The default template for a Neutralinojs app. It's possible to use your favorite frontend framework by using [these steps](https://neutralino.js.org/docs/getting-started/using-frontend-libraries).",
+  "main": "index.js",
+  "scripts": {
+      "setup:bin": "neu update",
+      "dev": "neu run",
+      "build": "neu build --embed-resources"
+    },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@neutralinojs/neu": "^11.8.0"
+  }
+}
