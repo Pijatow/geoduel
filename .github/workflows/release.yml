@@ -1,0 +1,51 @@
+name: Build & Publish Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: "npm"
+
+      - name: Install local CLI dependencies
+        run: npm ci
+
+      - name: Download pinned Neutralinojs binaries
+        run: npx neu update
+
+      - name: Build single-file executables
+        run: npx neu build --embed-resources --clean
+
+      - name: Verify generated binaries
+        run: ls -lh dist/GeoDuel/
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          working_directory: dist/GeoDuel
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+          body: |
+            ### Download & Run (No Installation)
+            - **Windows (64-bit):** `GeoDuel-win_x64.exe` *(if SmartScreen appears, click More info -> Run anyway)*
+            - **Linux (64-bit):** `GeoDuel-linux_x64` *(run `chmod +x GeoDuel-linux_x64 && ./GeoDuel-linux_x64`; requires `webkit2gtk-4.1`)*
+            - **macOS (Apple Silicon & Intel):** `GeoDuel-mac_universal` *(right-click -> Open on first launch)*
+          files: |
+            GeoDuel-win_x64.exe
+            GeoDuel-linux_x64
+            GeoDuel-mac_universal
