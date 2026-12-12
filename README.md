@@ -18,3 +18,4 @@ Grab the latest standalone executable from the **Releases** page:
 npm install
 npm run setup:bin
 npm run dev
+
